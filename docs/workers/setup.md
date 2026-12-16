@@ -14,9 +14,6 @@ Install a native CAD worker on a Windows host with the CAD application, connect 
 |------------|---------------|--------------|------------------------------------|------------------|
 | AutoCAD    | `autocad`     | 5080         | `http://host.docker.internal:5080` | No               |
 | Inventor   | `inventor`    | 5091         | `http://host.docker.internal:5091` | Yes (`INVENTOR`) |
-| Solid Edge | `solidedge`   | 5092         | `http://host.docker.internal:5092` | No               |
-| SOLIDWORKS | `solidworks`  | 5093         | `http://host.docker.internal:5093` | No               |
-| Siemens NX | `nx`          | 5094         | `http://host.docker.internal:5094` | No               |
 | FreeCAD    | `freecad`     | 8090         | `http://host.docker.internal:8090` | No               |
 
 ## Worker host requirements { #requirements }
