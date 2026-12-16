@@ -1,0 +1,7 @@
+:root, [data-md-color-scheme="default"], [data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #174fce;
+  --md-primary-fg-color--light: #3b6fe0;
+  --md-primary-fg-color--dark: #0f3a9c;
+  --md-accent-fg-color: #174fce;
+}
+.md-typeset img { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; }

@@ -1,0 +1,49 @@
+site_name: Modelryx user guide
+site_description: Step-by-step guide to the Modelryx web app, with screenshots.
+repo_url: https://github.com/Modelryx/Modelryx
+repo_name: Modelryx/Modelryx
+edit_uri: ""
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  features:
+    - navigation.instant
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+plugins:
+  - search
+  - glightbox
+nav:
+  - Home: index.md
+  - Getting started: 01-getting-started.md
+  - Find items: 02-find-items.md
+  - Create a new item: 03-new-item.md
+  - Work with a revision: 04-revision-workspace.md
+  - Change a design: 05-change-a-design.md
+  - Review and release: 06-review-and-release.md
+  - Engineering changes: 07-engineering-changes.md
+  - Administration: 08-administration.md
+extra_css:
+  - stylesheets/extra.css
