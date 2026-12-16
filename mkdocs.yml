@@ -1,49 +1,92 @@
-site_name: Modelryx user guide
-site_description: Step-by-step guide to the Modelryx web app, with screenshots.
+site_name: Modelryx
+site_description: Open-source engineering data management for multi-CAD teams. Documentation, user guide and downloads.
 repo_url: https://github.com/Modelryx/Modelryx
 repo_name: Modelryx/Modelryx
 edit_uri: ""
+copyright: Modelryx is open source under the <a href="https://github.com/Modelryx/Modelryx/blob/main/LICENSE">Apache License 2.0</a>.
+
 theme:
   name: material
   logo: assets/logo.svg
   favicon: assets/logo.svg
   features:
-    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
     - navigation.footer
     - navigation.top
     - search.highlight
+    - search.suggest
     - content.code.copy
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
+
 markdown_extensions:
+  - admonition
   - attr_list
   - md_in_html
   - tables
   - toc:
       permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
 plugins:
   - search
   - glightbox
-nav:
-  - Home: index.md
-  - Getting started: 01-getting-started.md
-  - Find items: 02-find-items.md
-  - Create a new item: 03-new-item.md
-  - Work with a revision: 04-revision-workspace.md
-  - Change a design: 05-change-a-design.md
-  - Review and release: 06-review-and-release.md
-  - Engineering changes: 07-engineering-changes.md
-  - Administration: 08-administration.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Modelryx/Modelryx
+      name: Modelryx on GitHub
+
 extra_css:
   - stylesheets/extra.css
+
+extra_javascript:
+  - assets/javascripts/downloads.js
+  - assets/javascripts/downloads-render.js
+
+nav:
+  - Home: index.md
+  - Get started:
+      - Install Modelryx: get-started/install.md
+      - Configuration: get-started/configuration.md
+  - User guide:
+      - user-guide/index.md
+      - First steps: user-guide/01-getting-started.md
+      - Find items: user-guide/02-find-items.md
+      - Create a new item: user-guide/03-new-item.md
+      - Work with a revision: user-guide/04-revision-workspace.md
+      - Change a design: user-guide/05-change-a-design.md
+      - Review and release: user-guide/06-review-and-release.md
+      - Engineering changes: user-guide/07-engineering-changes.md
+      - Administration: user-guide/08-administration.md
+  - CAD workers:
+      - Worker setup: workers/setup.md
+      - Downloads: workers/downloads.md
+      - Build a CAD worker: workers/build-a-worker.md
+  - Architecture: architecture.md
+  - Help:
+      - FAQ and troubleshooting: help/faq.md
+      - Changelog: help/changelog.md

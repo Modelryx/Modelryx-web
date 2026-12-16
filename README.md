@@ -1,7 +1,8 @@
-# Modelryx user guide website
+# Modelryx website
 
-Step-by-step guide to the Modelryx web app, with screenshots of every page. The pages are
-Markdown files in [`docs/`](docs/) and the site is built with
+The Modelryx website: what Modelryx is, how to install and configure it, a step-by-step user
+guide with screenshots, CAD worker setup and downloads, architecture, FAQ and changelog. The
+pages are Markdown files in [`docs/`](docs/) and the site is built with
 [MkDocs Material](https://squidfunk.github.io/mkdocs-material/).
 
 The application itself lives in [Modelryx/Modelryx](https://github.com/Modelryx/Modelryx).
@@ -32,10 +33,24 @@ To host it elsewhere, run `mkdocs build` and upload the `site/` folder to any st
 
 | Path | Contents |
 | --- | --- |
-| `docs/index.md` | Home page, chapter list and keyboard shortcuts |
-| `docs/01-…` to `docs/08-…` | One chapter per page |
-| `docs/images/` | Screenshots (1440 × 900, compressed with pngquant) |
-| `mkdocs.yml` | Site settings and navigation |
+| `docs/index.md` | Home page: what Modelryx is, features, supported CAD systems |
+| `docs/get-started/` | Install Modelryx, configuration |
+| `docs/user-guide/` | Step-by-step user guide, one chapter per page |
+| `docs/user-guide/images/` | Screenshots (1440 × 900, compressed with pngquant) |
+| `docs/workers/` | Worker setup, downloads, building a CAD worker |
+| `docs/architecture.md` | Components, data model, processing flow |
+| `docs/help/` | FAQ and troubleshooting, changelog |
+| `docs/assets/javascripts/downloads.js` | Download catalog for CAD worker packages |
+| `mkdocs.yml` | Site settings and navigation (the top tabs) |
+
+To add a page, create the Markdown file and add it to `nav` in `mkdocs.yml`. Keep content in
+step with the repository docs it summarizes, which remain authoritative.
+
+## Publishing a worker package
+
+1. Attach the worker ZIPs to a GitHub release (or any HTTPS location).
+2. In `docs/assets/javascripts/downloads.js`, set the worker's `version`, `releaseNotes`, and
+   each package's `url` and `sha256`. Packages with an empty `url` show as "coming soon".
 
 ## Updating screenshots
 
