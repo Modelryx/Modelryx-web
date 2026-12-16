@@ -19,7 +19,7 @@ see its details on the right: endpoint, last check, worker version, check durati
 
 - **Register server** adds an external CAD server (for example the FreeCAD worker) with its
   URL and CAD system. The API must hold the same worker key for that URL (see
-  [FreeCAD worker](https://github.com/Modelryx/Modelryx/blob/main/workers/freecad/README.md)).
+  [Worker setup](../workers/setup.md)).
 - **Default worker** shows or edits the server configured through the environment
   (`MODELRYX_CAD_WORKER_URL`), used when no registration exists.
 - **Refresh** and **Auto-refresh** update the list.

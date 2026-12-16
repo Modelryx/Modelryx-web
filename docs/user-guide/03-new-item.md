@@ -12,7 +12,7 @@ the root document references, and uploads them together so that an assembly arri
   references.
 
 An administrator must also register a CAD server for that CAD system (see
-[Administration](08-administration.md#cad-servers)). Installation steps are in
+[Administration](08-administration.md#cad-servers) and [Worker setup](../workers/setup.md)). Installation steps are in
 [Enable Open CAD File for FreeCAD](https://github.com/Modelryx/Modelryx/blob/main/DEVELOPMENT.md#enable-open-cad-file-for-freecad) and the
 [Local CAD Agent guide](https://github.com/Modelryx/Modelryx/blob/main/local_cad_agent/README.md). If the agent is missing, the page tells
 you so when you select **Open CAD File**.

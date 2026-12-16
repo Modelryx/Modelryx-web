@@ -1,44 +1,132 @@
-# Modelryx user guide
+---
+hide:
+  - navigation
+  - toc
+---
 
-This guide walks through the Modelryx web app (`front/`) step by step, from signing in to
-releasing a revision. Every page has screenshots taken from a running Modelryx installation
-with a FreeCAD worker and the Local CAD Agent.
+<div class="mx-hero" markdown>
+<div class="mx-hero__text" markdown>
 
-The examples follow one small project: a **Motor mount** assembly made of a base plate, a drive
-shaft and two mounting brackets. Three people use it:
+<span class="mx-badge">Open source · Apache 2.0 · In development ahead of first public release</span>
 
-| User | Role | What they do in this guide |
-| --- | --- | --- |
-| Alex Chen | Designer | Checks in CAD files, edits revisions, requests approval, opens engineering changes |
-| Sam Rivera | Reviewer | Reviews and approves revisions |
-| Modelryx Administrator | Administrator | Manages users, groups, projects and CAD servers |
+# Engineering data management for multi-CAD teams
 
-What you can see and do depends on your roles. A reader can browse and search; a designer can
-also create and change items; a reviewer can also approve revisions; an administrator can open
-**Administration**.
+Modelryx gives engineering teams one shared workspace for CAD models and the product information
+around them: items, revisions, assemblies, attachments, reviews and approvals, with browser 3D
+previews, engineering search and optional AI assistance.
 
-## Chapters
+[Get started](get-started/install.md){ .md-button .md-button--primary }
+[User guide](user-guide/index.md){ .md-button }
+[View on GitHub](https://github.com/Modelryx/Modelryx){ .md-button }
 
-1. [Getting started](01-getting-started.md): sign in, find your way around, Home, themes
-2. [Find items](02-find-items.md): Library, filters, the inspector, engineering search, Recent and Favorites
-3. [Create a new item from CAD files](03-new-item.md): Open CAD File, review references, commit
-4. [Work with a revision](04-revision-workspace.md): overview, 3D model, properties, files, BOM, activity
-5. [Change a design](05-change-a-design.md): edit a revision, create a new revision, Workspace and Processing
-6. [Review and release](06-review-and-release.md): request approval, review, approve, release
-7. [Engineering changes](07-engineering-changes.md): plan a change across affected revisions
-8. [Administration](08-administration.md): CAD servers, users, groups, projects, numbering, audit
+</div>
+<div class="mx-hero__image" markdown>
+![Modelryx revision workspace with a 3D preview of a motor mount assembly](user-guide/images/30-revision-overview.png)
+</div>
+</div>
 
-For questions in plain language about your data, see the [Ask Modelryx user guide](https://github.com/Modelryx/Modelryx/blob/main/docs/ai/user-guide.md).
-To install and run Modelryx, see [DEVELOPMENT.md](https://github.com/Modelryx/Modelryx/blob/main/DEVELOPMENT.md) and the
-[front-end README](https://github.com/Modelryx/Modelryx/blob/main/front/README.md).
+## What is Modelryx?
 
-## Keyboard shortcuts
+Modelryx is a self-hosted product data management (PDM) platform. You keep native CAD files as
+the source of truth; Modelryx stores them as immutable, versioned content, extracts metadata and
+geometry through CAD workers, and publishes reviewable engineering records. The current focus is
+PDM, and the extensible architecture is a foundation for broader product lifecycle management
+(PLM).
 
-| Key | Where | Action |
-| --- | --- | --- |
-| `/` | Any page | Focus the search box in the top bar |
-| `Ctrl+K` (`Cmd+K` on a Mac) | Any page | Open Ask Modelryx |
-| `Space` | Library | Inspect the selected row |
-| `Enter` or double-click | Library | Open the selected item's revision |
-| `Shift+F10` | Any table | Open the row's action menu |
-| `Esc` | Dialogs and menus | Close |
+<div class="grid cards" markdown>
+
+-   :material-folder-multiple-outline:{ .lg .middle } **Product data management**
+
+    ---
+
+    Organize items, revisions, CAD files, metadata, managed BOMs and product relationships.
+
+-   :material-account-group-outline:{ .lg .middle } **Engineering collaboration**
+
+    ---
+
+    Coordinate checkout, reviews, approvals and engineering changes with role-based access.
+
+-   :material-cog-outline:{ .lg .middle } **CAD processing**
+
+    ---
+
+    Extract metadata, analyze geometry, validate data and generate previews with STEP and
+    independently deployed native CAD workers.
+
+-   :material-cube-outline:{ .lg .middle } **Browser visualization**
+
+    ---
+
+    Inspect 3D models and assembly occurrences, and view drawing PDFs, directly in the browser.
+
+-   :material-magnify:{ .lg .middle } **Engineering search and AI**
+
+    ---
+
+    Search structured engineering data. Optionally add natural-language search, semantic
+    retrieval and evidence-backed answers.
+
+-   :material-power-plug-outline:{ .lg .middle } **Integration and extension**
+
+    ---
+
+    Use the REST API and the open worker protocol to automate workflows and add new CAD systems.
+
+</div>
+
+## Supported CAD systems
+
+STEP processing ships with the platform, and FreeCAD is the open reference worker in the
+repository. Native workers for commercial CAD systems run as separate Windows services on a host
+that has the CAD application installed and licensed.
+
+| CAD system | Formats | Worker | Default port |
+| --- | --- | --- | --- |
+| STEP | `.step`, `.stp` | [Built in](https://github.com/Modelryx/Modelryx/tree/main/workers/step) | 8080 |
+| FreeCAD | `.FCStd` | [Open reference worker](https://github.com/Modelryx/Modelryx/tree/main/workers/freecad) | 8090 |
+| AutoCAD | `.dwg`, `.dxf` | [Windows worker](workers/downloads.md#autocad) | 5080 |
+| Autodesk Inventor | `.ipt`, `.iam` | [Windows worker](workers/downloads.md#inventor) | 5091 |
+
+## Where to go next
+
+<div class="grid cards" markdown>
+
+-   :material-rocket-launch-outline:{ .lg .middle } **[Install Modelryx](get-started/install.md)**
+
+    ---
+
+    Install prerequisites, configure secrets and run Modelryx with Docker Compose.
+
+-   :material-book-open-page-variant-outline:{ .lg .middle } **[User guide](user-guide/index.md)**
+
+    ---
+
+    Step by step with screenshots: find items, check in CAD files, review, release and
+    administer.
+
+-   :material-tune:{ .lg .middle } **[Configuration](get-started/configuration.md)**
+
+    ---
+
+    Environment settings, worker keys, networking, AI providers and production hardening.
+
+-   :material-server-network:{ .lg .middle } **[CAD workers](workers/setup.md)**
+
+    ---
+
+    Install, register and verify AutoCAD, Inventor and FreeCAD workers, or build your own.
+
+-   :material-sitemap-outline:{ .lg .middle } **[Architecture](architecture.md)**
+
+    ---
+
+    Components, ownership boundaries, the product data model and how processing flows.
+
+-   :material-help-circle-outline:{ .lg .middle } **[FAQ and troubleshooting](help/faq.md)**
+
+    ---
+
+    Answers to common questions and fixes for common setup problems.
+
+</div>
