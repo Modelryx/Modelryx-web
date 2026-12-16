@@ -29,7 +29,7 @@ Useful options:
 |--------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
 | `-NonInteractive`              | No prompts. If no admin password exists, one is generated and stored in `.env` as `MODELRYX_BOOTSTRAP_ADMIN_PASSWORD`.                             |
 | `-PostgresPort 5433`           | Use another host port when 5432 is taken.                                                                                                          |
-| `-CadWorkers inventor,autocad` | Generate keys for Windows CAD workers (any of `inventor`, `autocad`, `solidedge`, `solidworks`, `nx`). See [worker setup](../workers/setup.md#keys). |
+| `-CadWorkers inventor,autocad` | Generate keys for Windows CAD workers (`inventor`, `autocad`). See [worker setup](../workers/setup.md#keys). |
 | `-CadWorkerHost <host>`        | Host name of the CAD workers when they are not on the Docker Desktop host.                                                                         |
 | `-InstallLocalCadAgent`        | Also install the Windows Local CAD Agent used by **Open CAD File**.                                                                                |
 

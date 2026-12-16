@@ -53,10 +53,10 @@ is built from source with Docker Compose. See [Install Modelryx](../get-started/
 
 </div>
 
-## Other CAD systems { #other-systems }
-The configuration helper already knows the default ports for Solid Edge (5092), SOLIDWORKS (5093)
-and Siemens NX (5094). Packages for those systems are not published yet. To connect a CAD system
-that has no worker, build one with the [CAD worker guide](build-a-worker.md).
+## Other CAD systems
+
+Workers are published for AutoCAD and Inventor, and FreeCAD has an open reference worker. To
+connect another CAD system, build a worker with the [CAD worker guide](build-a-worker.md).
 
 ## Licensing { #licensing }
 CAD worker packages drive commercial CAD applications that you license separately from their
