@@ -33,7 +33,7 @@ To host it elsewhere, run `mkdocs build` and upload the `site/` folder to any st
 
 | Path | Contents |
 | --- | --- |
-| `docs/index.md` | Home page: what Modelryx is, features, supported CAD systems |
+| `docs/index.md` | Home page: AI-powered positioning, Ask Modelryx, AI capabilities, PDM foundation, CAD systems |
 | `docs/get-started/` | Install Modelryx, configuration |
 | `docs/user-guide/` | Step-by-step user guide, one chapter per page |
 | `docs/user-guide/images/` | Screenshots (1440 × 900, compressed with pngquant) |
