@@ -75,6 +75,6 @@ With an AI gateway configured, free-form questions are interpreted more flexibly
 
 - The search box in the top bar (press `/`) searches item numbers, names and files from any page.
 - **Ask Modelryx** (`Ctrl+K`) answers questions such as *"where is PART-000002 used?"*. It is
-  read-only. See the [Ask Modelryx user guide](https://github.com/Modelryx/Modelryx/blob/main/docs/ai/user-guide.md).
+  read-only. See [Ask Modelryx (AI)](09-ask-modelryx.md).
 
 ![Ask Modelryx page with suggested questions](images/70-ask-modelryx.png)

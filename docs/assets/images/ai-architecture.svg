@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" font-family="Roboto, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="t">
+  <title id="t">Ask Modelryx AI architecture</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7a869e"/></marker>
+  </defs>
+  <!-- Groups -->
+  <g fill="none" stroke="#9aa4b8" stroke-dasharray="6 5" stroke-width="1.2">
+    <rect x="10" y="30" width="210" height="570" rx="12"/>
+    <rect x="240" y="30" width="430" height="570" rx="12"/>
+    <rect x="690" y="30" width="260" height="570" rx="12"/>
+  </g>
+  <g fill="#8a94a6" font-size="12" font-weight="600" letter-spacing="0.4">
+    <text x="26" y="52">WHERE YOU ASK</text>
+    <text x="256" y="52">MODELRYX API</text>
+    <text x="706" y="52">DATA AND SERVICES</text>
+  </g>
+  <!-- Arrows -->
+  <g stroke="#7a869e" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M205 100 H258"/>
+    <path d="M205 340 H258"/>
+    <path d="M205 475 H232 V372 H258"/>
+    <path d="M455 130 V148"/>
+    <path d="M352 205 V223"/>
+    <path d="M557 205 V223"/>
+    <path d="M352 295 V313"/>
+    <path d="M557 295 V313"/>
+    <path d="M410 385 V403"/>
+    <path d="M605 385 V483"/>
+    <path d="M650 100 H703"/>
+    <path d="M650 255 H703"/>
+    <path d="M650 340 H703"/>
+    <path d="M650 365 H680 V435 H703"/>
+    <path d="M820 498 V472"/>
+  </g>
+  <path d="M445 260 H463" stroke="#7a869e" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#a)"/>
+  <g fill="#7a869e" font-size="11">
+    <text x="231" y="92" text-anchor="middle">question</text>
+    <text x="231" y="332" text-anchor="middle">search</text>
+    <text x="228" y="425" text-anchor="end">MCP</text>
+    <text x="612" y="440">proposals</text>
+    <text x="676" y="92" text-anchor="middle">saved</text>
+    <text x="676" y="247" text-anchor="middle">optional</text>
+    <text x="676" y="332" text-anchor="middle">reads</text>
+    <text x="828" y="490">refresh</text>
+  </g>
+  <!-- Where you ask -->
+  <rect x="25" y="65" width="180" height="70" rx="10" fill="#2867ff"/>
+  <text x="115" y="95" fill="#fff" text-anchor="middle" font-weight="600">Ask Modelryx</text>
+  <text x="115" y="115" fill="#dbe6ff" text-anchor="middle">pane and page · web app</text>
+  <rect x="25" y="305" width="180" height="70" rx="10" fill="#2867ff"/>
+  <text x="115" y="335" fill="#fff" text-anchor="middle" font-weight="600">Engineering search</text>
+  <text x="115" y="355" fill="#dbe6ff" text-anchor="middle">search page · web app</text>
+  <rect x="25" y="440" width="180" height="70" rx="10" fill="none" stroke="#7a869e" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="115" y="470" fill="#7a869e" text-anchor="middle" font-weight="600">MCP clients</text>
+  <text x="115" y="490" fill="#7a869e" text-anchor="middle">Claude Desktop · IDEs</text>
+  <!-- API -->
+  <rect x="260" y="70" width="390" height="60" rx="10" fill="#124de5"/>
+  <text x="455" y="95" fill="#fff" text-anchor="middle" font-weight="600">Assistant API</text>
+  <text x="455" y="115" fill="#dbe6ff" text-anchor="middle">streamed answers · conversations · your permissions</text>
+  <rect x="260" y="150" width="390" height="55" rx="10" fill="#1e3a8a"/>
+  <text x="455" y="173" fill="#fff" text-anchor="middle" font-weight="600">Question router</text>
+  <text x="455" y="193" fill="#dbe6ff" text-anchor="middle">follow-ups · intent · page context</text>
+  <rect x="260" y="225" width="185" height="70" rx="10" fill="#0b1b4d"/>
+  <text x="352" y="255" fill="#fff" text-anchor="middle" font-weight="600">Deterministic handlers</text>
+  <text x="352" y="275" fill="#b9c6e8" text-anchor="middle">rules · no model call</text>
+  <rect x="465" y="225" width="185" height="70" rx="10" fill="#4f46e5"/>
+  <text x="557" y="255" fill="#fff" text-anchor="middle" font-weight="600">Model tool loop</text>
+  <text x="557" y="275" fill="#e0e7ff" text-anchor="middle">needs a chat model</text>
+  <rect x="260" y="315" width="390" height="70" rx="10" fill="#124de5"/>
+  <text x="455" y="343" fill="#fff" text-anchor="middle" font-weight="600">Engineering tool registry</text>
+  <text x="455" y="365" fill="#dbe6ff" text-anchor="middle">read-only tools · search · evidence IDs [T1] [T2]</text>
+  <rect x="260" y="405" width="300" height="60" rx="10" fill="#0f766e"/>
+  <text x="410" y="430" fill="#fff" text-anchor="middle" font-weight="600">Answer checks</text>
+  <text x="410" y="450" fill="#ccfbf1" text-anchor="middle">sources re-checked · citations · claims</text>
+  <rect x="260" y="485" width="390" height="70" rx="10" fill="#7c3aed"/>
+  <text x="455" y="513" fill="#fff" text-anchor="middle" font-weight="600">Controlled actions</text>
+  <text x="455" y="535" fill="#ede9fe" text-anchor="middle">proposal · you select Confirm · audit · CAD edit jobs</text>
+  <!-- Data and services -->
+  <rect x="705" y="65" width="230" height="70" rx="10" fill="#334155"/>
+  <text x="820" y="95" fill="#fff" text-anchor="middle" font-weight="600">Conversations</text>
+  <text x="820" y="115" fill="#cbd5e1" text-anchor="middle">answers · tool calls · feedback</text>
+  <rect x="705" y="220" width="230" height="70" rx="10" fill="none" stroke="#7a869e" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="820" y="250" fill="#7a869e" text-anchor="middle" font-weight="600">AI provider</text>
+  <text x="820" y="270" fill="#7a869e" text-anchor="middle">chat model · embeddings</text>
+  <rect x="705" y="305" width="230" height="70" rx="10" fill="#334155"/>
+  <text x="820" y="335" fill="#fff" text-anchor="middle" font-weight="600">Engineering records</text>
+  <text x="820" y="355" fill="#cbd5e1" text-anchor="middle">items · revisions · BOM · metadata</text>
+  <rect x="705" y="400" width="230" height="70" rx="10" fill="#334155"/>
+  <text x="820" y="430" fill="#fff" text-anchor="middle" font-weight="600">AI index (pgvector)</text>
+  <text x="820" y="450" fill="#cbd5e1" text-anchor="middle">revision text · knowledge passages</text>
+  <rect x="705" y="500" width="230" height="70" rx="10" fill="#0b1b4d"/>
+  <text x="820" y="530" fill="#fff" text-anchor="middle" font-weight="600">General worker</text>
+  <text x="820" y="550" fill="#b9c6e8" text-anchor="middle">refreshes after processing</text>
+</svg>
