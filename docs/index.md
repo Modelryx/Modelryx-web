@@ -105,6 +105,13 @@ that has the CAD application installed and licensed.
     Step by step with screenshots: find items, check in CAD files, review, release and
     administer.
 
+-   :material-creation-outline:{ .lg .middle } **[Ask Modelryx (AI)](user-guide/09-ask-modelryx.md)**
+
+    ---
+
+    Ask questions about parts, assemblies, where-used and change impact in plain language,
+    with answers linked to their records.
+
 -   :material-tune:{ .lg .middle } **[Configuration](get-started/configuration.md)**
 
     ---
@@ -121,7 +128,8 @@ that has the CAD application installed and licensed.
 
     ---
 
-    Components, ownership boundaries, the product data model and how processing flows.
+    Components, ownership boundaries, the product data model, how processing flows and how
+    the AI assistant works.
 
 -   :material-help-circle-outline:{ .lg .middle } **[FAQ and troubleshooting](help/faq.md)**
 

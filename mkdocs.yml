@@ -82,6 +82,7 @@ nav:
       - Review and release: user-guide/06-review-and-release.md
       - Engineering changes: user-guide/07-engineering-changes.md
       - Administration: user-guide/08-administration.md
+      - Ask Modelryx (AI): user-guide/09-ask-modelryx.md
   - CAD workers:
       - Worker setup: workers/setup.md
       - Downloads: workers/downloads.md

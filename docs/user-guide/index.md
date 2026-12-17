@@ -27,8 +27,7 @@ also create and change items; a reviewer can also approve revisions; an administ
 6. [Review and release](06-review-and-release.md): request approval, review, approve, release
 7. [Engineering changes](07-engineering-changes.md): plan a change across affected revisions
 8. [Administration](08-administration.md): CAD servers, users, groups, projects, numbering, audit
-
-For questions in plain language about your data, see the [Ask Modelryx user guide](https://github.com/Modelryx/Modelryx/blob/main/docs/ai/user-guide.md).
+9. [Ask Modelryx (AI)](09-ask-modelryx.md): ask questions about your data in plain language, follow-ups, prepared changes
 To install and run Modelryx, see [Install Modelryx](../get-started/install.md).
 
 ## Keyboard shortcuts
