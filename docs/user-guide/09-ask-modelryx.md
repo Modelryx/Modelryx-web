@@ -5,8 +5,8 @@ about the engineering data you can read: parts, assemblies, revisions, BOMs, whe
 used, CAD features, drawings and processing results. Every answer is built from Modelryx records
 and links to them, so you can check it.
 
-Ask Modelryx is read-only. It never changes, releases, deletes or exports records on its own.
-With an AI model connected, it can *prepare* a few kinds of change, and nothing happens until you
+Ask Modelryx never changes, releases or deletes records on its own.
+It can *prepare* a few kinds of change, most of them with an AI model connected, and nothing happens until you
 confirm (see [Prepare a change](#prepare-a-change)).
 
 !!! info "Do I need an AI provider?"
@@ -76,6 +76,7 @@ Select **Guide** in the pane to see example questions for where you are. Select 
 | *"What is affected if I change this revision?"* | Assemblies that use it, open engineering changes, pending approvals, checkouts and newer revisions |
 | *"Does this part have holes?"* or *"How many fillets and chamfers are there?"* | Recorded feature counts and sizes, or "unknown" when the CAD data has none |
 | *"Find parts with a similar shape"* | Parts whose recorded geometry has a similar form; add *"and similar size"* to keep sizes close |
+| *"Which tolerances are on this part?"* | Tolerances from its drawing and from its 3D model, for Inventor models and STEP AP242 files |
 | *"What tolerances are on the drawing?"* or *"Show the drawing notes"* | Toleranced dimensions, GD&T frames and notes recorded from Inventor or AutoCAD drawings |
 | *"Why did validation fail?"* or *"How do I fix this?"* | The failed step, the recorded errors and numbered fix steps for its CAD application |
 | *"Anything unusual about this part?"* | A likely duplicate, a missing material, or features that differ from similar parts |
@@ -86,8 +87,20 @@ Select **Guide** in the pane to see example questions for where you are. Select 
 | --- | --- |
 | *"What components are in this assembly?"* | The BOM with quantities and component revisions |
 | *"How many holes are in this assembly?"* | Holes in all components, multiplied by quantity |
+| *"Export the parts list"* | A button that saves the BOM as an Excel or CSV file |
+| *"Which parts are not released?"* | Counts them and selects them in the 3D viewer |
 | *"Highlight all bearings"* or *"Isolate all bearings"* | Highlights or isolates matching components in the 3D viewer |
 | *"Highlight modified components"* | Highlights components changed since the previous revision |
+
+### In the 3D viewer
+
+| Ask | What you get |
+| --- | --- |
+| *"Cut through the middle"* or *"Explode it"* | A section or exploded view |
+| *"Color by release state"* | Parts colored by release state; also by material, class or standard status |
+| *"Hide the bearings"* or *"Look from the top"* | Changes what the viewer shows. **Undo** goes back |
+| *"Check for clashes"* | Parts that take up the same space |
+| *"Show the position tolerances"* | Only these tolerances on the model |
 
 With a component selected in the 3D viewer, ask *"What is this selected component?"* or
 *"Where else is this selected component used?"*.
@@ -163,18 +176,30 @@ With an AI model connected, designers can ask Ask Modelryx to prepare a change:
 - An item's name, description or category: *"Set the category of this part to Brackets"*.
 - A draft engineering change: *"Open a change request to thicken the web of this bracket"*.
 - A review request for a revision you created: *"Submit this revision for review"*.
-- When your administrator has switched on CAD editing, a CAD change on the open part:
-  *"Change the pad length to 12 mm"*, *"Set the material to Steel"*.
+- A CAD change on the open FreeCAD or Inventor part, or AutoCAD drawing: *"Change the pad length to
+  12 mm"*, *"Set the material to Steel"*, *"Set the title block REVISION to B"*. **Confirm** starts the
+  CAD server on a copy; you then [review and save the result](05-change-a-design.md#edit-cad-values).
+- A drawing of a FreeCAD part: *"Make a drawing of this part"*. This also works without an AI model.
 
 The answer shows exactly what will change, with **Confirm** and **Cancel**. Nothing changes
 until you select **Confirm**, and only you can confirm your own request. If the record changes in
 the meantime, or 15 minutes pass, nothing is applied and you ask again. Every confirmed change is
 recorded in the audit log.
 
-!!! note
-    This version of the web app does not show the **Confirm** card yet. Make these changes from
-    the revision page (see [Change a design](05-change-a-design.md)) or the
-    [Engineering changes](07-engineering-changes.md) page.
+### Make a new part from a description { #new-part }
+
+With an AI model and a FreeCAD worker, designers can describe a simple part: *"Make a 100 x 60 x 10 mm
+plate with a 6 mm hole in every corner"*. Modelryx makes plates, blocks, L brackets, U channels and
+discs, with holes, threads, pockets and slots.
+
+1. Ask Modelryx asks for main sizes that you did not give, and marks small ones that it chose as
+   **assumed**. Check all sizes, or correct them: *"No, make it 120 wide"*.
+2. Select **Confirm**. FreeCAD builds the part.
+3. Select **Look at it and check it in** to see it in 3D with its sizes.
+4. Select **Continue to check-in** to give it a number and a project. If an item with the same shape
+   exists, you can use that one instead.
+
+Until you check it in, the part is not an item, and it is deleted after 7 days.
 
 ## History and feedback
 
@@ -190,8 +215,8 @@ recorded in the audit log.
 
 ## What it can't do
 
-- Change anything on its own. Releases, approvals, lifecycle changes, deletes, exports and CAD
-  operations stay with you.
+- Change anything on its own. Releases, approvals, lifecycle changes and deletes stay with
+  you, and CAD changes need your confirmation twice.
 - Guess. A missing material, missing feature data or an unrecorded change reason is reported as
   missing.
 - Show records you cannot open elsewhere in Modelryx.

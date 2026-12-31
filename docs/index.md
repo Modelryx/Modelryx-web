@@ -40,6 +40,8 @@ selected in the 3D viewer, and it handles follow-ups such as "now only the relea
 | "Why did validation fail?" then "How do I fix this?" | The failed stage and errors, then fix steps written for the CAD application |
 | "Anything unusual about this part?" | Likely duplicates, missing material, or features that differ from similar parts |
 | "Change the pad length to 12 mm" | A CAD edit plan, rebuilt and checked by the CAD worker, applied only after you confirm |
+| "Make a 100 x 60 x 10 mm plate with a 6 mm hole in every corner" | A new FreeCAD part to look at in 3D and check in |
+| "Color by release state" or "Check for clashes" | The 3D viewer shows it on the open assembly |
 
 ## AI capabilities
 
@@ -78,7 +80,8 @@ selected in the 3D viewer, and it handles follow-ups such as "now only the relea
     ---
 
     Change FreeCAD and Inventor dimensions and materials, or AutoCAD title blocks and parameters,
-    by asking. The CAD worker rebuilds and checks the result first.
+    by asking. The CAD worker rebuilds and checks the result first. Describe a simple part or ask
+    for a drawing, and FreeCAD makes it.
 
 -   :material-check-decagram-outline:{ .lg .middle } **Controlled actions**
 
@@ -127,8 +130,8 @@ Engineering records have to be right, so the AI in Modelryx works inside firm bo
 
     ---
 
-    Search, comparison, validation, BOM analysis and the questions above all have deterministic
-    foundations. A model adds language and explanation on top.
+    Search, comparison, validation, BOM analysis and most questions above have deterministic
+    foundations. A model adds free wording, explanation and prepared changes on top.
 
 </div>
 
@@ -167,7 +170,15 @@ extensible architecture is a foundation for broader product lifecycle management
 
     ---
 
-    Inspect 3D models and assembly occurrences, and view drawing PDFs, directly in the browser.
+    Cut, explode, measure and color 3D models, find clashes, pin notes to a part, and see
+    dimensions and tolerances on the model, directly in the browser.
+
+-   :material-shape-plus-outline:{ .lg .middle } **Standard parts library**
+
+    ---
+
+    Classify parts, find preferred and approved ones by their values, and get a hint when a new
+    part already exists.
 
 -   :material-power-plug-outline:{ .lg .middle } **Integration and extension**
 
@@ -192,9 +203,11 @@ that has the CAD application installed and licensed.
 | CAD system | Formats | Worker | AI-assisted edits (optional) | Default port |
 | --- | --- | --- | --- | --- |
 | STEP | `.step`, `.stp` | [Built in](https://github.com/Modelryx/Modelryx/tree/main/workers/step) | None | 8080 |
-| FreeCAD | `.FCStd` | [Open reference worker](https://github.com/Modelryx/Modelryx/tree/main/workers/freecad) | Dimensions and material | 8090 |
-| AutoCAD | `.dwg`, `.dxf` | [Windows worker](workers/downloads.md#autocad) | Title blocks and parameters | 5080 |
-| Autodesk Inventor | `.ipt`, `.iam` | [Windows worker](workers/downloads.md#inventor) | Parameters and material | 5091 |
+| FreeCAD 1.1.3 or 26.3 | `.FCStd` | [Open reference worker](https://github.com/Modelryx/Modelryx/tree/main/workers/freecad) | Dimensions and material, new parts, drawings | 8090 |
+| AutoCAD 2027 | `.dwg`, `.dxf` | [Windows worker](workers/downloads.md#autocad) | Title blocks and parameters | 5080 |
+| Autodesk Inventor 2027 | `.ipt`, `.iam`, `.idw`, `.ipn`, `.dwg`, `.dxf` | [Windows worker](workers/downloads.md#inventor) | Parameters and material | 5091 |
+
+[Compare what each worker delivers](workers/setup.md#results)
 
 ## Where to go next
 

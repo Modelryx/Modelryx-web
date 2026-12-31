@@ -22,7 +22,7 @@ account locks for a while; an administrator can unlock it.
 The screen has three parts:
 
 - **Sidebar (left).** Grouped links:
-  - *Product data*: **Library**, **Engineering search**, **Favorites**, **Recent**.
+  - *Product data*: **Library**, **Standard parts**, **Engineering search**, **Favorites**, **Recent**.
   - *My work*: **Workspace**, **New item** and **Engineering changes** (designers),
     **Reviews** (reviewers), **Processing**.
   - *Tools*: **Ask Modelryx**, and **Administration** for administrators.
@@ -48,6 +48,8 @@ Select your initials in the top-right corner to open the account menu.
 
 - **My account** changes your display name or password. Changing the password signs you out
   everywhere.
+- **Connect AI tools** creates personal tokens for Claude, IDEs and other AI tools, if your
+  administrator has turned on the MCP server.
 - **Open-source licenses** lists the third-party components.
 - **Sign out** ends the session on this browser.
 

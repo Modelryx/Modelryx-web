@@ -27,6 +27,13 @@ Get-FileHash .\modelryx-inventor-worker.zip -Algorithm SHA256
 
 The full walkthrough is on the [worker setup](setup.md) page.
 
+## Requirements
+
+The AutoCAD and Inventor workers are built for **AutoCAD 2027** and **Inventor 2027** on Windows x64
+and need the .NET 10 and ASP.NET Core 10 x64 Runtimes. The preprocessors need the CAD application and
+the .NET 10 x64 Runtime on each user's computer. Update the Modelryx server before the workers; see
+[updating workers](setup.md#update).
+
 ## Modelryx platform { #platform }
 The platform itself (API, general worker, STEP worker, web app and the FreeCAD reference worker)
 is built from source with Docker Compose. See [Install Modelryx](../get-started/install.md).

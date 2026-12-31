@@ -1,13 +1,14 @@
 # 8. Administration
 
 **Administration** is visible to administrators (and, for their own groups, to group
-administrators). It has eight tabs: **Operations**, **Users**, **Organization**, **Projects**,
-**Items**, **Numbering**, **Audit** and **AI feedback**.
+administrators). It has nine tabs: **Operations**, **Users**, **Organization**, **Projects**,
+**Items**, **Numbering**, **Classification**, **Audit** and **AI feedback**.
 
 ## Operations
 
 **Operations** shows the system health at a glance: system status, queue depth, active staging,
-stored artifacts and free storage.
+stored artifacts and free storage. It also shows the last [daily backup](../get-started/configuration.md#backups),
+its second copy and the last restore test.
 
 ![Operations tab with system health and CAD servers](images/80-admin-operations.png)
 
@@ -15,11 +16,14 @@ stored artifacts and free storage.
 
 Under **CAD server availability**, each CAD server (worker) is listed with its address, CAD
 system, availability, slots and the jobs it completed in the last 24 hours. Select a server to
-see its details on the right: endpoint, last check, worker version, check duration and load.
+see its details on the right: endpoint, last check, worker version, installed CAD version, check duration and load. For AutoCAD and
+Inventor, the list also says when the server cannot reach the STEP worker, so that 3D previews are missing.
 
 - **Register server** adds an external CAD server (for example the FreeCAD worker) with its
   URL and CAD system. The API must hold the same worker key for that URL (see
   [Worker setup](../workers/setup.md)).
+- **Re-register** a server after updating it or changing its settings, so that Modelryx knows its new
+  functions. See [updating workers](../workers/setup.md#update).
 - **Default worker** shows or edits the server configured through the environment
   (`MODELRYX_CAD_WORKER_URL`), used when no registration exists.
 - **Refresh** and **Auto-refresh** update the list.
@@ -108,6 +112,12 @@ assemblies. Use `{year}` and `{sequence}` (for example `{sequence:06d}` for six 
 - **Edit** changes a template or makes it the default.
 
 ![Numbering tab with the default template](images/85-admin-numbering.png)
+
+## Classification
+
+**Classification** holds the class tree for [standard parts](02-find-items.md#standard-parts), for example
+*Fastener › Screw*. Each class has attributes such as thread or length, and subclasses inherit them.
+Classes that are in use can be retired but not deleted.
 
 ## Audit
 

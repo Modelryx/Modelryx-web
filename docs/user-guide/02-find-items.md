@@ -30,6 +30,11 @@ Choose the columns with **Columns**, the row density with **Compact rows**, then
 **Save view…** to keep the layout. Pick saved views from **View**. Administrators can publish a
 view for all users.
 
+### Export the list
+
+Select **Export** to save all items that match your search and filters, up to 10,000, as an Excel or
+CSV file.
+
 ### Inspect an item without leaving the list
 
 1. Select a row (or move to it and press `Space`). The inspector opens on the right with a 3D
@@ -62,6 +67,20 @@ Engineering search understands engineering criteria in plain words, for example
 Without an AI gateway, a built-in deterministic parser interprets the query; the page says so.
 With an AI gateway configured, free-form questions are interpreted more flexibly.
 
+## Standard parts
+
+**Standard parts** lists parts that your company has classified, such as screws and bearings.
+
+1. Pick a class in the tree. Its subclasses are included.
+2. Filter by the values of that class, for example thread *M6* and a length from 16 to 30 mm.
+3. Check the status: **Preferred** parts come first, then **Approved**. **Restricted** parts need a
+   reviewer's agreement, and **Obsolete** ones are not for new designs.
+
+Designers classify an item on its **Properties** tab, where **Suggest class** proposes a class and
+values. **Import parts** adds parts from an Excel or CSV list, for example one exported from the
+library of a CAD system. When a new part matches a preferred or approved one, the insights on its
+Overview say so.
+
 ## Recent and Favorites
 
 - **Recent** lists the items you viewed most recently. The **My activity** tab lists what you
@@ -74,7 +93,7 @@ With an AI gateway configured, free-form questions are interpreted more flexibly
 ## Quick search and Ask Modelryx
 
 - The search box in the top bar (press `/`) searches item numbers, names and files from any page.
-- **Ask Modelryx** (`Ctrl+K`) answers questions such as *"where is PART-000002 used?"*. It is
-  read-only. See [Ask Modelryx (AI)](09-ask-modelryx.md).
+- **Ask Modelryx** (`Ctrl+K`) answers questions such as *"where is PART-000002 used?"*. It
+  changes nothing without your confirmation. See [Ask Modelryx (AI)](09-ask-modelryx.md).
 
 ![Ask Modelryx page with suggested questions](images/70-ask-modelryx.png)

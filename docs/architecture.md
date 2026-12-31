@@ -20,9 +20,9 @@ The server is a modular monolith: API modules share one application, domain mode
 | API server                          | `server/`             | FastAPI application: authentication, authorization, engineering records, workflows, orchestration and the REST API.                                                                                          |
 | General worker                      | `server/`             | Claims durable processing jobs from PostgreSQL, calls STEP and external CAD workers, validates and publishes results. Multiple slots and replicas are supported.                                             |
 | STEP worker                         | `workers/step/`       | Authenticated geometry and metadata service for neutral STEP files.                                                                                                                                          |
-| FreeCAD worker                      | `workers/freecad/`    | Reference external worker for `.FCStd`, plus its local preprocessor.                                                                                                                                         |
+| FreeCAD worker                      | `workers/freecad/`    | Reference external worker for `.FCStd`: previews, metadata, STEP files, drawings and confirmed CAD edits, plus its local preprocessor. |
 | Worker SDK                          | `worker-sdk/`         | Native worker HTTP contract (OpenAPI), manifest validation and a conformance probe.                                                                                                                          |
-| Local CAD Agent                     | `local_cad_agent/`    | .NET loopback service on each user's computer: native file dialog and dispatch to installed preprocessors for **Open CAD File**.                                                                             |
+| Local CAD Agent                     | `local_cad_agent/`    | .NET 10 loopback service on each user's computer: native file dialog and dispatch to installed preprocessors for **Open CAD File**.                                                                             |
 | AutoCAD, Inventor and other workers | Separate repositories | Proprietary Windows services that wrap each vendor's runtime. See [downloads](workers/downloads.md).                                                                                                               |
 
 ## Product data model { #data-model }
@@ -51,12 +51,21 @@ An **Item** is the stable business identity. A **Revision** represents an engine
 1.  **Select and package.** In the browser, **Open CAD File** asks the Local CAD Agent to show a native file dialog. The matching local preprocessor resolves references and packages the root document with its dependencies.
 2.  **Stage and commit.** The browser uploads the package to Modelryx, which verifies hashes and sizes, checks for duplicates and commits an immutable content snapshot.
 3.  **Dispatch.** A general worker claims the processing job and selects a worker by enabled registration, source extension and CAD system. Ambiguous matches are errors.
-4.  **Extract.** The external worker reconstructs the package, runs the native CAD runtime in a disposable process and produces a native snapshot, PartMetadata, a model preview and optional GLB, PDF or bundle outputs.
+4.  **Extract.** The external worker reconstructs the package, runs the native CAD runtime in a disposable process and produces a native snapshot, PartMetadata, a model preview and optional GLB, PDF, 3D annotation (PMI) or bundle outputs.
 5.  **Validate and publish.** Modelryx downloads job-scoped outputs, checks identities, hashes, sizes, media types and schemas, then publishes Artifacts, metadata and BOM evidence for review.
 
 !!! note "The governing boundary"
 
     CAD services extract native evidence and generate representations. Modelryx validates and publishes engineering records. A worker can never allocate Item numbers, choose a Revision, approve content or write Modelryx tables or storage.
+
+### Metadata format { #metadata }
+Every worker describes parts, assemblies and drawings in one format, **PartMetadata 2.0**, with lengths in millimetres, angles in degrees and mass in kilograms. The server converts documents from older workers (1.0) when they arrive and stores only 2.0. See the [format description](https://github.com/Modelryx/Modelryx/blob/main/docs/architecture/partmetadata-v2.md).
+
+### Confirmed CAD edits { #cad-edits }
+A CAD edit uses the same worker jobs. The designer confirms a typed change, the worker applies it to a copy, rebuilds and checks it, and converts the result. After a review and a second confirmation, Modelryx saves it as a new version or revision. The original content never changes. See [CAD editing](workers/setup.md#editing).
+
+### When a worker is away { #worker-away }
+Jobs wait for a worker that is off, starting or busy, without using up their attempts. Short network failures do not end a running job, and jobs of a crashed general worker are tried again after a few minutes.
 
 ## AI support { #ai }
 Ask Modelryx, the AI assistant, is part of the API server rather than a separate service. It

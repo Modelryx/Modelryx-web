@@ -3,6 +3,11 @@
 You need the **designer** role. Modelryx reads the CAD files on your computer, finds every file
 the root document references, and uploads them together so that an assembly arrives complete.
 
+!!! tip "No CAD file yet?"
+
+    With an AI provider and a FreeCAD worker, you can describe a simple part to
+    [Ask Modelryx](09-ask-modelryx.md#new-part) and check in the result.
+
 ## Before you start
 
 **Open CAD File** works through two programs on your own computer:
@@ -39,6 +44,10 @@ package reopened in isolation. The counters show **Total files**, **Duplicates**
 
 ![Assembly references resolved: four files packaged](images/11-new-item-analyzed.png)
 
+For files that several CAD systems use, such as `.dwg`, choose the CAD system in the file dialog:
+**AutoCAD** or **Inventor**. FreeCAD files open with the installed FreeCAD release that saved them, or
+the next newer one.
+
 If a referenced file is missing, the page lists it and nothing is uploaded. Fix the reference in
 the CAD system and open the file again.
 
@@ -73,4 +82,5 @@ an AI gateway is configured. Both are optional; the server always validates on c
 ![Upload complete message with four completed files](images/14-new-item-committed.png)
 
 If an upload is interrupted, open **Processing**, select the stage and choose **Resume upload**.
-Select the same file or folder; files already verified are not sent again.
+Files already verified are not sent again. If the server already has the whole file of a new item, you
+do not need to select it again; for several files, select the same folder.

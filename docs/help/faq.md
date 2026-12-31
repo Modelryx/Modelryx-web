@@ -9,19 +9,23 @@ Quick answers to common questions, and fixes for the problems people hit most of
 
 ??? question "Is Modelryx ready for production?"
 
-    Modelryx is in development ahead of its first public release, and a release version and date have not been assigned yet. Package versions currently identify the 0.1.0 development series. Controlled CAD editing sessions are disabled in this release.
+    Modelryx is in development ahead of its first public release, and a release version and date have not been assigned yet. Package versions currently identify the 0.1.0 development series.
 
 ??? question "Which CAD formats are supported?"
 
-    STEP (`.step`, `.stp`) is built in. FreeCAD (`.FCStd`) has an open reference worker in the repository. AutoCAD (`.dwg`, `.dxf`) and Inventor (`.ipt`, `.iam`) need their separately distributed workers from the [downloads page](../workers/downloads.md). Any other system can be added with a custom worker.
+    STEP (`.step`, `.stp`) is built in. FreeCAD (`.FCStd`) has an open reference worker in the repository. AutoCAD (`.dwg`, `.dxf`) and Inventor (`.ipt`, `.iam`, `.idw`, `.ipn`, and its own `.dwg` and `.dxf`) need their separately distributed workers from the [downloads page](../workers/downloads.md). Any other system can be added with a custom worker.
 
 ??? question "Do I need an AI provider?"
 
     No. Without one, structured search, lexical retrieval, revision comparison, validation and BOM analysis all work. A chat provider adds natural-language search and the Ask Modelryx assistant; an embedding model adds semantic retrieval. See [AI providers](../get-started/configuration.md#ai).
 
+??? question "Which CAD versions do the workers use?"
+
+    The AutoCAD and Inventor workers are built for AutoCAD 2027 and Inventor 2027. The FreeCAD worker runs with FreeCAD 1.1.3 or 26.3; see [moving to 26.3](../workers/setup.md#freecad-version).
+
 ??? question "Can workers modify my CAD files?"
 
-    No. Workers process copies of immutable source snapshots in disposable workspaces and never save the original documents. The native source stays authoritative; only Modelryx publishes engineering records.
+    Never the files you checked in. Workers process copies of immutable source snapshots. When a designer [edits a CAD value](../user-guide/05-change-a-design.md#edit-cad-values), the worker changes a copy, and the result becomes a new version or revision only after the designer has reviewed and confirmed it. Administrators can [switch editing off](../workers/setup.md#editing). The native source stays authoritative; only Modelryx publishes engineering records.
 
 ??? question "Where are my files stored?"
 
@@ -55,7 +59,11 @@ Quick answers to common questions, and fixes for the problems people hit most of
 ## CAD worker problems { #workers }
 ??? question "My worker is running but files are not processed"
 
-    Starting a worker does not register it. Add its URL under **Administrator › External CAD Workers** and enable the registration.
+    Starting a worker does not register it. Add its URL under **Administration › Operations › Register server** and enable the registration.
+
+??? question "My worker is online but gets no jobs after an update"
+
+    Its capabilities changed. Select it under **Administration › Operations** and choose **Re-register**. See [updating workers](../workers/setup.md#update).
 
 ??? question "The worker shows as offline or unauthorized"
 
@@ -67,11 +75,19 @@ Quick answers to common questions, and fixes for the problems people hit most of
 
 ??? question "Previews are missing for AutoCAD or Inventor files"
 
-    The Windows workers convert previews through the STEP worker. Its key must be in `MODELRYX_STEP_WORKER_CLIENT_KEYS`, and the worker host must reach port 8080. If the worker is on another machine, set `MODELRYX_STEP_WORKER_BIND_ADDRESS` to a private interface on the Modelryx host.
+    The Windows workers convert previews through the STEP worker. Its key must be in `MODELRYX_STEP_WORKER_CLIENT_KEYS`, and the worker host must reach port 8080. If the worker is on another machine, set `MODELRYX_STEP_WORKER_BIND_ADDRESS` to a private interface on the Modelryx host, and use that address in the worker's `StepWorker__ServiceUrl`. **CAD server availability** shows the reason when a worker cannot reach the STEP worker.
+
+??? question "Dimensions and tolerances on the 3D model are missing"
+
+    They come from Inventor models and STEP AP242 files. Update the Modelryx server, the STEP worker and the Inventor worker, re-register the Inventor worker, and choose **Generate metadata & preview** on the revision. Assemblies need Inventor 2026 or later.
+
+??? question "Edit CAD dimensions is missing in the More menu"
+
+    It appears for designers on a working revision that nobody else has checked out, if the worker offers editing for that file. Re-register the worker, and generate the metadata of older revisions again. FreeCAD and Inventor parts and AutoCAD `.dwg` drawings can be edited; assemblies and `.dxf` files cannot.
 
 ??? question "Jobs fail with WORKER_UNAVAILABLE"
 
-    The worker's `/ready` stayed unavailable for longer than `MODELRYX_EXTERNAL_WORKER_READY_WAIT_SECONDS` (900 s by default). Check that the CAD application starts and is licensed on the worker host, and look at the worker's logs.
+    The worker was off or not ready for longer than `MODELRYX_EXTERNAL_WORKER_READY_WAIT_SECONDS` (900 s by default). Check that the CAD application starts and is licensed on the worker host, and look at the worker's logs.
 
 ??? question "Open CAD File does not list my CAD system"
 
