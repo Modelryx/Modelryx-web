@@ -95,7 +95,7 @@ docker compose logs -f general-worker
 STEP files work out of the box. For native formats, install a worker and register it:
 
 - [Download](../workers/downloads.md) the AutoCAD or Inventor worker package.
-- Follow [worker setup](../workers/setup.md) to configure keys, start the worker and register it under **Administrator › External CAD Workers**.
+- Follow [worker setup](../workers/setup.md) to configure keys, start the worker and register it under **Administration › Operations**.
 - For **Open CAD File** in the browser, install the Local CAD Agent and the matching preprocessor on each user's computer.
 
 ## Host Python development { #host-python }

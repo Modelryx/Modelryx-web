@@ -39,6 +39,7 @@ All endpoints except `/health` and `/ready` require `X-Modelryx-Worker-Key`. Ret
   "cadSystem": "inventor",
   "workerName": "Inventor worker",
   "workerVersion": "1.0.0",
+  "cadVersion": "Autodesk Inventor 2027",
   "documentKinds": ["part", "assembly"],
   "sourceExtensions": [".ipt", ".iam"],
   "outputRoles": ["native-snapshot", "part-metadata", "model-preview", "glb"],
@@ -50,6 +51,9 @@ All endpoints except `/health` and `/ready` require `X-Modelryx-Worker-Key`. Ret
 - Generic registration requires the roles `native-snapshot`, `part-metadata` and `model-preview`. Modelryx prefers `glb` when advertised.
 - `cadSystem` should use a catalog ID such as `autocad` or `inventor`. Aliases like "Autodesk Inventor Professional" or "AutoCAD Mechanical" map to the same system.
 - `maxConcurrentJobs` (1 to 64) caps how many jobs Modelryx sends to the worker at once, across all general-worker replicas.
+- `cadVersion` is the installed CAD product and version, or `null` until it is known. Modelryx shows it to administrators, and a CAD update needs no new registration.
+- A worker that uses the STEP worker for its GLB can report `geometryConversion` with `status` (`AVAILABLE` or `UNAVAILABLE`), `detail` and `checkedAt`. Administrators then see why 3D previews are missing.
+- A worker that can change CAD files advertises an `editing` block; see [CAD editing](#editing).
 - An optional `processingProfile` declares preferred outputs per document kind and versioned bundle contracts, for example `component-geometry-step-v1`, `component-geometry-stl-v1`, `related-drawing-v1`, `presentation-images-v1`, `saved-views-v1` and `manufacturing-outputs-v1`.
 - Re-register the worker in Modelryx after changing capabilities; Modelryx caches them.
 
@@ -89,9 +93,11 @@ A `Failed` job carries `error` with `code`, `message`, `retryable` and `stage`. 
 | Situation                     | Modelryx behavior                                                                                                                      |
 |-------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
 | `/ready` returns 503          | Requeues without using an attempt and retries after `Retry-After` (5 to 120 s, default 15). Fails as `WORKER_UNAVAILABLE` after 900 s. |
+| Worker cannot be reached      | Waits in the same way and checks again every 15 s, for example while the CAD computer restarts.                                        |
+| Upload refused with 4xx       | Shows the reason from `detail` and does not send the job again, except after 408, 425 and 429.                                         |
 | Worker at `maxConcurrentJobs` | Jobs wait in the queue without using attempts and without a time limit.                                                                |
 | `error.retryable: true`       | Retried up to three attempts, each with a new job ID.                                                                                  |
-| `NATIVE_TIMEOUT`              | Reported as `TIMEOUT`. `*_UNAVAILABLE`, `*_UNRESPONSIVE` and `WORKER_STOPPED` map to `WORKER_UNAVAILABLE`.                             |
+| `error.code`                  | `*_TIMEOUT` is reported as `TIMEOUT`; `*_UNAVAILABLE`, `*_UNRESPONSIVE`, `*_CONNECTION_LOST` and `WORKER_STOPPED` as `WORKER_UNAVAILABLE`; `*_NOT_CONFIGURED` and `*_NOT_INSTALLED` as `WORKER_CONFIGURATION`; `INVALID_INPUT`, `INVALID_SOURCE` and `*_SOURCE_INVALID` as `INVALID_DOCUMENT`. |
 
 Retry quick transient faults inside the worker, and leave long ones such as native timeouts to Modelryx, so one bad file does not use its whole budget several times.
 
@@ -99,10 +105,11 @@ Retry quick transient faults inside the worker, and leave long ones such as nati
 | Role              | Media type          | Contents                                                                                                                                     |
 |-------------------|---------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
 | `native-snapshot` | `application/json`  | Native extraction evidence. Preserve facts; never invent missing values.                                                                     |
-| `part-metadata`   | `application/json`  | [PartMetadata v1](https://github.com/Modelryx/Modelryx/blob/main/docs/architecture/partmetadata-v1.md), validated against the server schema. |
+| `part-metadata`   | `application/json`  | [PartMetadata 2.0](https://github.com/Modelryx/Modelryx/blob/main/docs/architecture/partmetadata-v2.md), validated against the server schema. |
 | `model-preview`   | `application/json`  | Viewer navigation tree with stable occurrence IDs.                                                                                           |
 | `glb`             | `model/gltf-binary` | Derived GLB v2 browser geometry.                                                                                                             |
 | `drawing-pdf`     | `application/pdf`   | Drawing sheets, where supported.                                                                                                             |
+| `pmi`             | `model/gltf-binary` | Optional. Pictures of the dimensions, tolerances and notes on the 3D model. Their values go into the list `pmi` of `part-metadata`.           |
 
 A model preview looks like this:
 
@@ -128,7 +135,25 @@ Capture what the native runtime knows, and record uncertainty instead of guessin
 - Occurrence and definition IDs, parent hierarchy, package-relative paths, per-parent quantities and transforms.
 - Suppression, visibility, reference, phantom and substitute semantics.
 
-Normalization must be deterministic and convert dimensions to millimetres. Repeated placements share a definition identity but keep separate occurrence identities. Never use temporary paths, list positions or display names as durable identifiers. To provide placements, declare `native.transform_convention: parent-row-major-mm` with finite parent-relative 4×4 transforms.
+Normalization must be deterministic. Repeated placements share a definition identity but keep separate occurrence identities. Never use temporary paths, list positions or display names as durable identifiers.
+
+### PartMetadata 2.0 { #partmetadata }
+New workers should send [PartMetadata 2.0](https://github.com/Modelryx/Modelryx/blob/main/docs/architecture/partmetadata-v2.md), one document format for parts, assemblies and drawings. The server still accepts 1.0 and converts it when it arrives.
+
+- **One unit system.** Lengths are in millimetres, angles in degrees and mass in kilograms, also for parameters and annotations.
+- **Missing means left out.** Send no nulls and no zeros as placeholders.
+- **Parts once, placements many times.** Describe a part in `assembly.definitions`, and point to it from each entry in `assembly.components`. A component's `transform` places it in its parent as a row-major 4×4 matrix in millimetres; leave it out when it is not known.
+- **`native` is for diagnosis only.** Modelryx never reads it.
+- **Unknown fields are removed with a warning**, so a newer worker works with an older 2.x server. A missing required field or a wrong type is an error.
+
+## CAD editing (optional) { #editing }
+A worker can also apply a change that a designer confirmed. It advertises the edit contract in its capabilities, together with the output roles `edited-source` and `edit-report`:
+
+```json
+"editing": {"version": "1", "documentKinds": ["part"], "operations": ["parameter.set_value", "material.set"]}
+```
+
+An edit is a normal job with an `editPlan` that names the operation, the target, the expected and the new value, and the SHA-256 of the source. The worker changes a copy, checks the old value before and the new value after, rebuilds, and converts the edited file. A failed edit ends with the code `EDIT_FAILED` and a reason for the designer. See the [edit contract](https://github.com/Modelryx/Modelryx/blob/main/docs/workers/cad-editing.md#edit-contract-version-1).
 
 ## Local preprocessor { #preprocessor }
 **Open CAD File** in the browser needs a client-side preprocessor, installed separately from the server worker. The Local CAD Agent runs it with exactly two arguments:

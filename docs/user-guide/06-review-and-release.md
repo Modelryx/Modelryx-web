@@ -16,7 +16,8 @@ release needs an approval at all is a server setting.
 3. Choose a **Reviewer group**, or keep **Any eligible reviewer**. The number of reviewers in each
    group is shown; a group without reviewers cannot be chosen.
 4. Under **What should reviewers verify?**, tell the reviewers what to look at.
-5. Select **Request approval**.
+5. Optionally choose saved 3D views, up to 10, so that reviewers start with the right picture.
+6. Select **Request approval**.
 
 ![Request approval dialog with reviewer group and instructions](images/40-request-approval.png)
 
@@ -47,6 +48,8 @@ Reviewers in the chosen group get a notification, and their Home page shows the 
    - **Open model** opens the exact version in the 3D viewer.
    - **Open revision** opens the revision workspace.
    - **Compare versions** and **Compare revisions** show what changed.
+   - Open the attached 3D views and the open **notes** on the model. An approval with open notes must
+     confirm them.
 4. Select **Approve** or **Reject**.
 
 ![Review inbox with the Drive shaft request](images/44-reviews.png)
@@ -78,6 +81,10 @@ decide in your place.
 ![Approved revision with the Release revision button](images/48-revision-approved.png)
 
 ![Release revision dialog](images/49-release-revision.png)
+
+For an assembly, Modelryx first lists the components, at any level, that are still in work. You can
+release anyway: the release keeps the exact versions used today, and its history records how many
+components were not released.
 
 The lifecycle chip changes to **Released**. A released revision can no longer be edited; to
 change the design, [create a new revision](05-change-a-design.md#create-a-new-revision).

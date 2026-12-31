@@ -58,7 +58,8 @@ Use **Edit draft** to change a draft and **Cancel change** to abandon it. The li
 2. A reviewer who is not the requester, owner or submitter approves or rejects the change package.
 3. Complete the implementation tasks.
 4. Select **Release change**. All resulting revisions are released together. If something
-   is still missing, the change page shows the first blocker.
+   is still missing, the change page shows the first blocker. It also lists components that are still
+   in work; they do not stop the release.
 
 If the content changes after submission, select **Return to draft** and submit it again. More
 detail is in [Engineering changes](https://github.com/Modelryx/Modelryx/blob/main/docs/development/engineering-changes.md).
